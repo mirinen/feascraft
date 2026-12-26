@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = "Feastcraft with Miri",
-  description = "I’m cooking through the World of Warcraft and Tolkien cookbooks in my Finnish kitchen. Find my cooking notes and the fantasy recipes I write myself.",
+  description = "I’m cooking through the World of Warcraft and Tolkien cookbooks in my very ordinary Finnish kitchen. Find my cooking notes from the cookbook recipes and the fantasy recipes I write myself.",
 } = Astro.props;
 
 const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcraft with Miri`;
@@ -60,7 +60,7 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
         <p><a class="footer-email" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
         <SocialLinks />
       </div>
-      <p>Made in Finland, usually with too many cookbooks nearby.</p>
+      <p>Can be founfd from Finland, usually with too many cookbooks nearby.</p>
     </footer>
   </body>
 </html>
