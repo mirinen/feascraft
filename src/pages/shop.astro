@@ -1,24 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { collections, storefront } from "../data/site";
 
-const storefrontUrl = "https://www.amazon.com/shop/feastcraftwithmiri?creatorsDisableRedirect=true&ccs_id=16fdd082-8fe6-4826-8d52-733c35f153f8";
-
-const books = [
-  {
-    title: "World of Warcraft: The Official Cookbook",
-    author: "Chelsea Monroe-Cassel",
-    world: "Azeroth",
-    className: "book-wow",
-    url: "https://www.amazon.com/dp/160887804X?linkCode=ssc&tag=hannekaulimo-20&creativeASIN=160887804X&asc_item-id=amzn1.ideas.ET33GH98OWE4&ref_=aip_sf_list_spv_ofs_d_asin&th=1",
-  },
-  {
-    title: "Recipes from the World of Tolkien",
-    author: "Robert Tuesley Anderson",
-    world: "Middle-earth",
-    className: "book-tolkien",
-    url: "https://www.amazon.com/dp/1645174425?linkCode=ssc&tag=hannekaulimo-20&creativeASIN=1645174425&asc_item-id=amzn1.ideas.ET33GH98OWE4&ref_=aip_sf_list_spv_ofs_d_asin&th=1",
-  },
-];
+const [bookshelf, ...otherCollections] = collections;
+const sections = [bookshelf, ...otherCollections.filter(collection => collection.items.length)];
 ---
 
 <BaseLayout
@@ -26,39 +11,51 @@ const books = [
   description="The fantasy cookbooks and kitchen favourites used for Feastcraft with Miri."
 >
   <section class="page-hero compact shop-hero">
-    <p class="eyebrow">Miri’s bookshelf</p>
+    <p class="eyebrow">{bookshelf.name}</p>
     <h1>The cookbooks I use</h1>
-    <p>These are the cookbooks I use for the recipes you see on Feastcraft.</p>
-    <p class="affiliate-note shop-disclosure">
-      As an Amazon Associate I earn from qualifying purchases.
-    </p>
+    <p>{bookshelf.description}</p>
+    <p class="affiliate-note shop-disclosure">{storefront.disclosure}</p>
   </section>
 
   <section class="section shop-page">
-    <div class="book-grid">
-      {books.map((book) => (
-        <article class="book-card">
-          <div class={`book-cover ${book.className}`} aria-hidden="true">
-            <span>{book.world}</span>
-            <strong>{book.title}</strong>
-          </div>
-          <div class="book-card-copy">
-            <p class="eyebrow">{book.world}</p>
-            <h2>{book.title}</h2>
-            <p>by {book.author}</p>
-            <a class="button primary" href={book.url} rel="sponsored noreferrer">View on Amazon (paid link)</a>
-          </div>
-        </article>
-      ))}
-    </div>
+    {sections.map(collection => (
+      <div class="shop-collection">
+        {collection !== bookshelf && (
+          <header>
+            <h2>{collection.name}</h2>
+            <p>{collection.description}</p>
+          </header>
+        )}
+        <div class="book-grid">
+          {collection.items.map(item => (
+            <article class="book-card">
+              <div class:list={["book-cover", item.coverClass]} aria-hidden="true">
+                {item.world && <span>{item.world}</span>}
+                <strong>{item.title}</strong>
+              </div>
+              <div class="book-card-copy">
+                {item.world && <p class="eyebrow">{item.world}</p>}
+                <h2>{item.title}</h2>
+                {item.author && <p>by {item.author}</p>}
+                {item.links.map(link => (
+                  <a class="button primary" href={link.url} rel={link.affiliate ? "sponsored noreferrer" : "noreferrer"}>
+                    {link.label}{link.affiliate && " (paid link)"}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
 
     <aside class="storefront-callout">
       <div>
         <p class="eyebrow">Everything in one place</p>
-        <h2>My Amazon storefront</h2>
+        <h2>{storefront.name}</h2>
         <p>The cookbooks and other things I recommend are collected on my storefront.</p>
       </div>
-      <a class="button secondary" href={storefrontUrl} rel="sponsored noreferrer">My Amazon storefront (paid link)</a>
+      <a class="button secondary" href={storefront.url} rel="sponsored noreferrer">{storefront.name} (paid link)</a>
     </aside>
   </section>
 </BaseLayout>

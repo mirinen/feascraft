@@ -9,6 +9,14 @@ npm install
 npm run dev
 ```
 
+## Editing the homepage
+
+Edit [site.ts](src/data/site.ts) to change the homepage text, destination buttons, social profiles, contact email, storefront and shop collections. Each item can have several retailer links. Mark paid links with `affiliate: true`. The three additional collections stay hidden until you add items.
+
+Set `signupUrl` in [newsletter.json](src/data/newsletter.json) and `mediaKitUrl` in [site.ts](src/data/site.ts) when you have HTTPS links for them. Leave either blank to hide it.
+
+The three newest published posts appear automatically. Cooking Log search uses the title, fandom, category and cookbook fields. Use `Drink` or `Cookbook drink` as the category for drinks.
+
 ## Editing recipes and cooking logs on GitHub
 
 Open a Markdown file in [Original Recipes](src/data/recipes) or [Cooking Log](src/data/cooking-log) and click the pencil to edit it. To add a new entry, copy one from the same folder and give the new file its own name. Set `published: true` when it is ready.

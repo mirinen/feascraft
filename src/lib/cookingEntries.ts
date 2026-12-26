@@ -12,6 +12,9 @@ export async function getCookingEntries() {
       return {
         ...post.data,
         slug: post.id,
+        isRecipe,
+        cookbook: post.collection === "cookingLog" ? post.data.cookbook : undefined,
+        isDrink: /\bdrinks?\b/i.test(post.data.category),
         href: `/${isRecipe ? "recipes" : "cooking-log"}/${post.id}/`,
         linkLabel: isRecipe ? "Get the recipe" : "Read my notes",
       };

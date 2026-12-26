@@ -1,5 +1,8 @@
 ---
+import DishPhoto from "./DishPhoto.astro";
+
 interface Props {
+  isRecipe?: boolean;
   slug: string;
   title: string;
   description: string;
@@ -13,6 +16,7 @@ interface Props {
 }
 
 const {
+  isRecipe,
   slug,
   title,
   description,
@@ -24,16 +28,21 @@ const {
   href = `/recipes/${slug}/`,
   linkLabel = "Get the recipe",
 } = Astro.props;
+
+// In mixed feeds, identify the source. The original recipes page already has that context.
+const tag = isRecipe ? "Original recipe"
+  : isRecipe === false && !/^cookbook\b/i.test(category) ? "Cookbook entry"
+  : category;
 ---
 
 <article class="recipe-card">
   <a class="recipe-image" href={href} aria-label={`Open ${title}`}>
-    {image ? <img src={image} style={{ objectPosition: photoX + "% " + photoY + "%" }} alt={title} loading="lazy" /> : <span aria-hidden="true">✦</span>}
+    {image ? <DishPhoto src={image} alt={title} photoX={photoX} photoY={photoY} /> : <span aria-hidden="true">✦</span>}
   </a>
   <div class="recipe-card-copy">
     <div class="recipe-meta">
       <span>{fandom}</span>
-      <span>{category}</span>
+      <span>{tag}</span>
     </div>
     <h3><a href={href}>{title}</a></h3>
     <p>{description}</p>

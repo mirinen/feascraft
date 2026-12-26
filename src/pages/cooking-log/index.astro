@@ -4,62 +4,165 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import RecipeCard from "../../components/RecipeCard.astro";
 
 const entries = await getCookingEntries();
-
-const fandoms = ["All", ...new Set(entries.map((entry) => entry.fandom))];
+const fandoms = [...new Set(entries.map(entry => entry.fandom))].sort((a, b) => a.localeCompare(b, "en"));
+const hasDrinks = entries.some(entry => entry.isDrink);
+const hasRecipes = entries.some(entry => entry.isRecipe);
+const hasNotes = entries.some(entry => !entry.isRecipe);
 ---
 
 <BaseLayout title="Cooking Log" description="Original recipes and notes from cooking through my fantasy cookbooks.">
-  <section class="page-hero compact">
-    <p class="eyebrow">From the Feastcraft kitchen</p>
+  <section class="page-hero compact log-heading">
     <h1>Cooking log</h1>
-    <p>Everything I’ve been cooking, from dishes I found in my cookbooks to recipes of my own.</p>
+    <p>My original recipes and notes from cooking through my fantasy cookbooks.</p>
   </section>
 
-  <section class="section collection-section">
-    <div class="filters" aria-label="Filter cooking log by fandom">
-      {fandoms.map((fandom, index) => (
-        <button class:list={["filter-button", { active: index === 0 }]} type="button" data-filter={fandom}>{fandom}</button>
-      ))}
-    </div>
+  <section class="section collection-section log-collection" aria-label="All dishes">
+    <form role="search" aria-label="Find a dish" hidden>
+      <label class="dish-search">
+        Search by dish, fandom, cookbook or category
+        <input type="search" name="q" placeholder="Search the cooking log" enterkeyhint="search" />
+      </label>
+      <label class="fandom">
+        Fandom
+        <select name="fandom">
+          <option value="">All fandoms</option>
+          {fandoms.map(fandom => <option value={fandom}>{fandom}</option>)}
+        </select>
+      </label>
+      <label>
+        Entry type
+        <select name="type">
+          <option value="">All entries</option>
+          {hasRecipes && <option value="recipe">Original recipes</option>}
+          {hasNotes && <option value="cookbook">Cookbook entries</option>}
+        </select>
+      </label>
+      {hasDrinks && <label class="drinks"><input type="checkbox" name="drinks" /> Drinks only</label>}
+      <div class="filter-summary">
+        <span role="status" aria-atomic="true"></span>
+        <button type="reset">Reset filters</button>
+      </div>
+    </form>
 
     <div class="recipe-grid" id="cooking-log-grid">
-      {entries.map((entry) => (
-        <div data-fandom={entry.fandom}>
-          <RecipeCard
-            slug={entry.slug}
-            title={entry.title}
-            description={entry.description}
-            fandom={entry.fandom}
-            category={entry.category}
-            image={entry.image}
-            photoX={entry.photoX}
-            photoY={entry.photoY}
-            href={entry.href}
-            linkLabel={entry.linkLabel}
-          />
+      {entries.map(entry => (
+        <div
+          data-search={[entry.title, entry.fandom, entry.cookbook, entry.category].join(" ")}
+          data-fandom={entry.fandom}
+          data-type={entry.isRecipe ? "recipe" : "cookbook"}
+          data-drink={entry.isDrink ? "yes" : "no"}
+        >
+          <RecipeCard {...entry} />
         </div>
       ))}
     </div>
-    <p class="empty-state" hidden>No dishes found in this realm yet.</p>
+    <p class="empty-state" hidden={entries.length > 0}>No dishes found. Try a different search or reset the filters.</p>
   </section>
-
-  <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
-    const cards = document.querySelectorAll<HTMLElement>("[data-fandom]");
-    const emptyState = document.querySelector<HTMLElement>(".empty-state");
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        buttons.forEach((item) => item.classList.toggle("active", item === button));
-        let visible = 0;
-        cards.forEach((card) => {
-          const show = filter === "All" || card.dataset.fandom === filter;
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-        if (emptyState) emptyState.hidden = visible > 0;
-      });
-    });
-  </script>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".log-collection form")!;
+  const count = form.querySelector<HTMLElement>('[role="status"]')!;
+  const empty = document.querySelector<HTMLElement>(".log-collection .empty-state")!;
+
+  function normalize(value: string) {
+    return value.normalize("NFD").toLowerCase()
+      .replace(/\p{M}|['’]/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("#cooking-log-grid [data-search]"), card => ({
+    card,
+    text: normalize(card.dataset.search ?? ""),
+  }));
+
+  function filterDishes() {
+    const filters = new FormData(form);
+    const words = normalize(String(filters.get("q") || "")).split(" ");
+    const fandom = filters.get("fandom");
+    const type = filters.get("type");
+    let visible = 0;
+    for (const { card, text } of cards) {
+      const match = (!fandom || card.dataset.fandom === fandom)
+        && (!type || card.dataset.type === type)
+        && (!filters.has("drinks") || card.dataset.drink === "yes")
+        && words.every(word => text.includes(word));
+      card.hidden = !match;
+      if (match) visible++;
+    }
+    empty.hidden = visible > 0;
+    count.textContent = `${visible} ${visible === 1 ? "dish" : "dishes"}`;
+  }
+
+  form.hidden = false;
+  form.addEventListener("input", filterDishes);
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("reset", () => requestAnimationFrame(filterDishes));
+  window.addEventListener("pageshow", filterDishes);
+  filterDishes();
+</script>
+
+<style>
+  .page-hero.log-heading {
+    min-height: 0;
+    padding-block: clamp(32px, 4vw, 58px);
+  }
+  .log-heading h1 { font-size: clamp(3rem, 5vw, 4.5rem); margin-bottom: 12px; }
+  .log-heading > p:last-child { margin-bottom: 0; max-width: 700px; }
+  .section.log-collection { padding-top: 32px; }
+  form:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px 20px;
+    margin-bottom: 22px;
+  }
+  label { display: grid; gap: 6px; min-width: 0; font-size: 0.875rem; font-weight: 600; }
+  input[type="search"], select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 14px;
+    background: var(--paper);
+    color: var(--forest);
+    font: 400 1rem/1.35 "DM Sans", sans-serif;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+  }
+  select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23142d23' stroke-width='1.8'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+  }
+  .drinks { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; }
+  .drinks input { margin: 0; width: 20px; height: 20px; accent-color: var(--herb); }
+  .filter-summary { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+  .filter-summary button {
+    background: none;
+    color: var(--herb);
+    padding: 0;
+    min-height: 44px;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @media (max-width: 1000px) {
+    form:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; }
+    .dish-search { grid-column: 1 / -1; }
+  }
+  @media (max-width: 660px) {
+    form:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; margin-bottom: 14px; }
+    .fandom { grid-column: 1 / -1; }
+    .section.log-collection { padding-top: 20px; }
+    .empty-state { padding: 20px 0; }
+  }
+  @media (max-width: 350px) {
+    form:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+</style>

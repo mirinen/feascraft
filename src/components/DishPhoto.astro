@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  src: string;
+  alt: string;
+  photoX?: number;
+  photoY?: number;
+  thumbnail?: boolean;
+}
+
+const { src, alt, photoX = 50, photoY = 50, thumbnail = false } = Astro.props;
+const style = { objectPosition: `${photoX}% ${photoY}%` };
+
+// Keep using the public paths from Markdown. Generate smaller copies only for card photos.
+const images = import.meta.glob<{ default: ImageMetadata }>("/public/images/recipes/**/*.{jpg,jpeg,png,webp,avif}");
+const load = images[`/public${src}`];
+const image = load ? (await load()).default : undefined;
+---
+
+{image ? (
+  <Image
+    src={image}
+    width={Math.min(image.width, thumbnail ? 160 : 800)}
+    widths={thumbnail ? [160] : [420, 800, 1200]}
+    sizes={thumbnail ? "74px" : "(max-width: 640px) 100vw, (max-width: 900px) 50vw, 390px"}
+    alt={alt}
+    style={style}
+    loading="lazy"
+  />
+) : (
+  <img src={src} style={style} alt={alt} loading="lazy" decoding="async" />
+)}

@@ -1,4 +1,8 @@
 ---
+import { Image } from "astro:assets";
+import monogram from "../../public/images/fc-monogram.png";
+import SocialLinks from "../components/SocialLinks.astro";
+import { contactEmail, profiles } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
@@ -22,7 +26,10 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#142d23" />
+    <meta name="theme-color" content="#0c2119" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <slot name="head" />
@@ -30,7 +37,7 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Feastcraft with Miri home">
-        <img class="brand-mark" src="/images/fc-monogram.png" width="56" height="56" alt="" />
+        <Image class="brand-mark" src={monogram} width={168} alt="" loading="eager" />
         <span>
           <strong>Feastcraft</strong>
           <small>with Miri</small>
@@ -41,7 +48,7 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
         <a href="/recipes/">Original Recipes</a>
         <a href="/shop/">Cookbooks</a>
         <a href="/#about">About</a>
-        <a href="https://www.tiktok.com/@feastcraftwithmiri" rel="noreferrer">TikTok</a>
+        <a href={profiles.TikTok} rel="noreferrer">TikTok</a>
       </nav>
     </header>
     <main>
@@ -50,36 +57,10 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
     <footer class="site-footer">
       <div>
         <p class="footer-brand">Feastcraft with Miri</p>
-        <p><a class="footer-email" href="mailto:hello@feastcraftwithmiri.com">hello@feastcraftwithmiri.com</a></p>
-        <ul class="social-links" aria-label="Feastcraft social profiles">
-          <li><a href="https://www.tiktok.com/@feastcraftwithmiri" rel="me">TikTok</a></li>
-          <li><a href="https://www.instagram.com/feastcraftwithmiri/" rel="me">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@feastcraftwithmiri" rel="me">YouTube</a></li>
-          <li><a href="https://www.pinterest.com/feastcraftwithmiri/" rel="me">Pinterest</a></li>
-        </ul>
+        <p><a class="footer-email" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        <SocialLinks />
       </div>
       <p>Made in Finland, usually with too many cookbooks nearby.</p>
     </footer>
   </body>
 </html>
-
-<style>
-  .social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    margin: 0.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .social-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--gold-light);
-    text-underline-offset: 4px;
-  }
-  .social-links a:hover, .social-links a:focus-visible {
-    color: var(--paper);
-  }
-</style>
