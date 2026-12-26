@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import monogram from "../../public/images/fc-monogram.png";
 import SocialLinks from "../components/SocialLinks.astro";
-import { contactEmail, profiles } from "../data/site";
+import { contactEmail, profiles, storefront } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
@@ -46,7 +46,7 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
       <nav aria-label="Main navigation">
         <a href="/cooking-log/">Cooking Log</a>
         <a href="/recipes/">Original Recipes</a>
-        <a href="/shop/">Cookbooks</a>
+        <a class="cookbook-link" href={storefront.cookbooks} rel="sponsored noreferrer">Cookbooks <small>Paid link</small></a>
         <a href="/#about">About</a>
         <a href={profiles.TikTok} rel="noreferrer">TikTok</a>
       </nav>

@@ -28,13 +28,14 @@ const mediaKitUrl = httpsLink(home.mediaKitUrl);
     <div class="hero-copy">
       <h1>{home.title} <em>{home.accent}</em> <span>{home.inspiration}</span></h1>
       <div class="hero-actions">
-        {home.destinations.map((link, index) => (
+        {home.destinations.map(link => (
           <div>
             <a
               class="button primary"
+              id={link.icon === "book" ? "cookbooks" : undefined}
               href={link.href}
-              rel={link.disclosure && "sponsored noreferrer"}
-              aria-describedby={link.disclosure && `disclosure-${index}`}
+              rel={link.affiliate ? "sponsored noreferrer" : undefined}
+              aria-describedby={link.affiliate ? "amazon-disclosure" : undefined}
             >
               <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -50,10 +51,10 @@ const mediaKitUrl = httpsLink(home.mediaKitUrl);
               </svg>
               {link.label}
             </a>
-            {link.disclosure && <p id={`disclosure-${index}`}>{link.disclosure}</p>}
           </div>
         ))}
       </div>
+      <p id="amazon-disclosure">{storefront.disclosure}</p>
       <SocialLinks icons />
     </div>
 
@@ -72,20 +73,6 @@ const mediaKitUrl = httpsLink(home.mediaKitUrl);
     </div>
     <div class:list={["recipe-grid", { "two-up": latestEntries.length === 2 }]}>
       {latestEntries.map(entry => <RecipeCard {...entry} />)}
-    </div>
-  </section>
-
-  <section class="shop-teaser">
-    <div>
-      <p class="eyebrow">Miri’s bookshelf</p>
-      <h2>Cookbooks I use</h2>
-      <p>{home.bookshelf}</p>
-    </div>
-    <div class="shop-teaser-actions">
-      <a class="button primary" href="/shop/">See the books</a>
-      <a class="text-link shop-storefront-link" href={storefront.url} rel="sponsored noreferrer">
-        {storefront.name} (paid link)
-      </a>
     </div>
   </section>
 

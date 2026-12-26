@@ -66,6 +66,9 @@ h1, h2, h3, .brand strong, .footer-brand {
 
 nav { display: flex; align-items: center; gap: 30px; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.cookbook-link { flex-direction: column; justify-content: center; line-height: 1.25; }
+.cookbook-link small { font-size: 0.65rem; color: var(--gold-light); }
+#cookbooks { scroll-margin-top: 40vh; }
 nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 
 .hero {
@@ -122,7 +125,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .hero-actions .button.primary { background: var(--logo-gold); }
 .hero-actions .button:hover, .hero-actions .button:focus-visible { background: var(--gold-light); }
 .hero-actions svg { flex: none; }
-.hero-actions p { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.45; }
+#amazon-disclosure { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.45; }
 
 /* One collage file, with its four photos rearranged into a strip on small screens. */
 .hero-collage {
@@ -183,7 +186,6 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .home-callout p { max-width: 690px; margin: 1rem 0 0; color: var(--muted); }
 .contact-links { display: grid; justify-items: center; gap: 1rem; }
 .home-callout .button { white-space: nowrap; }
-.shop-collection + .shop-collection { margin-top: 3rem; }
 
 .section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 105px 0 115px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
@@ -218,39 +220,6 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .about-copy h2 { margin-bottom: 28px; }
 .about-copy p { max-width: 680px; color: var(--parchment); font-size: 1.02rem; }
 .about-copy .button { margin-top: 15px; border-color: var(--gold); color: var(--gold-light); }
-
-.shop-teaser {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 55px;
-  padding: 78px max(20px, calc((100vw - 1180px) / 2));
-  border-top: 1px solid rgba(175, 133, 63, 0.22);
-  background: #e2e5d7;
-}
-.shop-teaser h2 { max-width: 650px; margin-bottom: 14px; font-size: clamp(2.6rem, 4.5vw, 4rem); }
-.shop-teaser > div > p:not(.eyebrow):not(.affiliate-note) { margin-bottom: 8px; color: var(--muted); }
-.shop-teaser-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; flex: 0 0 auto; }
-.shop-storefront-link { font-size: 0.84rem; }
-.affiliate-note { max-width: 720px; margin: 10px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
-
-.shop-hero .shop-disclosure { margin-top: 18px; color: var(--parchment); font-size: 0.78rem; }
-.shop-page { padding-top: 75px; }
-.book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-.book-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 24px; padding: 24px; border: 1px solid rgba(175, 133, 63, 0.32); background: var(--paper); box-shadow: 0 15px 38px rgba(12, 33, 25, 0.11); }
-.book-cover { display: grid; place-items: center; }
-.book-cover img { width: 100%; max-width: 260px; aspect-ratio: 4 / 5; object-fit: contain; }
-.book-card-copy:only-child { grid-column: 1 / -1; }
-.book-card-copy { overflow-wrap: anywhere; }
-.book-card-copy h2 { margin-bottom: 12px; font-size: clamp(2rem, 3vw, 3rem); }
-.book-card-copy > p:not(.eyebrow):not(.affiliate-label) { color: var(--muted); }
-.affiliate-label { margin: 24px 0 10px; color: var(--herb); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; }
-.book-card .button { margin-top: 6px; padding: 12px 16px; text-align: center; }
-.storefront-callout { display: flex; align-items: center; justify-content: space-between; gap: 50px; margin-top: 45px; padding: 45px 50px; border: 1px solid rgba(175, 133, 63,0.35); background: var(--forest); color: var(--parchment); }
-.storefront-callout h2 { margin-bottom: 12px; font-size: clamp(2.4rem, 4vw, 3.7rem); }
-.storefront-callout p:not(.eyebrow):not(.affiliate-label) { margin-bottom: 0; color: var(--parchment); }
-.storefront-callout .eyebrow, .storefront-callout .affiliate-label { color: var(--gold-light); }
-.storefront-callout .button { flex: 0 0 auto; border-color: var(--gold); color: var(--gold-light); }
 
 .site-footer { display: flex; justify-content: space-between; gap: 50px; padding: 48px max(20px, calc((100vw - 1180px) / 2)); border-top: 1px solid rgba(228, 196, 135, 0.15); background: var(--deep-forest); color: var(--parchment); font-size: 0.82rem; }
 .site-footer p { margin-bottom: 4px; }
@@ -324,10 +293,6 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .prose li { margin-bottom: 18px; padding-left: 8px; }
 .prose li::marker { color: var(--herb); font-family: "Cormorant Garamond", serif; font-size: 1.25rem; font-weight: 700; }
 
-@media (min-width: 641px) and (max-width: 1020px) {
-  .book-grid { grid-template-columns: 1fr; }
-}
-
 @media (max-width: 900px) {
   nav { gap: 16px; }
   .hero { gap: 24px; padding-inline: 20px; }
@@ -340,7 +305,6 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   .log-hero-image { position: static; max-width: 560px; }
   .recipe-hero-image { max-height: 620px; }
   .recipe-content { gap: 45px; }
-  .shop-teaser { align-items: flex-start; }
 
 }
 
@@ -357,7 +321,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   .hero h1 span { margin-top: 12px; font-size: clamp(1.125rem, 4.9vw, 1.375rem); }
   .hero-actions { gap: 10px; }
   .hero-actions .button { min-height: 51px; text-align: left; }
-  .hero-actions p { font-size: 0.78rem; }
+  #amazon-disclosure { font-size: 0.78rem; }
   .hero-collage {
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: 1fr;
@@ -385,10 +349,6 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   .about-section { grid-template-columns: 1fr; gap: 54px; padding: 75px 20px; }
   .about-portrait-frame { width: 190px; }
   .site-footer { flex-direction: column; gap: 20px; }
-  .shop-teaser { flex-direction: column; gap: 30px; padding-top: 62px; padding-bottom: 62px; }
-  .book-grid { grid-template-columns: 1fr; }
-  .book-card { grid-template-columns: 1fr; }
-  .storefront-callout { align-items: flex-start; flex-direction: column; padding: 35px 28px; }
   .page-hero { padding-top: 70px; padding-bottom: 70px; }
   .page-hero.compact { min-height: 260px; }
   .recipe-page { width: min(100% - 28px, 1120px); padding-top: 35px; }

@@ -9,7 +9,7 @@ export const profiles = {
 
 export const contactEmail = "hello@feastcraftwithmiri.com";
 export const storefront = {
-  name: "My Amazon storefront",
+  cookbooks: "https://www.amazon.com/shop/feastcraftwithmiri/list/ET33GH98OWE4?ref_=aipsflist&tag=hannekaulimo-20&originMarketplaceId=ATVPDKIKX0DER",
   url: "https://www.amazon.com/shop/feastcraftwithmiri?creatorsDisableRedirect=true&ccs_id=16fdd082-8fe6-4826-8d52-733c35f153f8",
   disclosure: "As an Amazon Associate I earn from qualifying purchases.",
 };
@@ -22,11 +22,10 @@ export const home = {
   collageAlt: "Green deviled eggs, braided wreath bread, cheesy toast and mugs of Orc-draught from Miri’s kitchen.",
   destinations: [
     { label: "Browse all recipes & cooking logs", href: "/cooking-log/", icon: "dishes" },
-    { label: "Cookbooks from my videos", href: "/shop/", icon: "book" },
-    { label: "Shop my kitchen & tavern", href: storefront.url, icon: "bag", disclosure: storefront.disclosure },
+    { label: "Cookbooks from my videos", href: storefront.cookbooks, icon: "book", affiliate: true },
+    { label: "Shop my kitchen & tavern", href: storefront.url, icon: "bag", affiliate: true },
   ],
   latestTitle: "Latest from the kitchen",
-  bookshelf: "Here’s where to find the Warcraft and Tolkien cookbooks from my videos.",
   about: "I’m a lifelong nerd from Finland. Feastcraft started when I decided to cook through the World of Warcraft cookbook, and then my cookbook collection got slightly out of hand. Now I make food from games, books and films, plus my own recipes whenever the fictional version isn’t quite enough.",
   newsletterTitle: "Get new recipes by email",
   signupUrl: newsletter.signupUrl,
@@ -46,7 +45,7 @@ interface ShopCollection {
   }[];
 }
 
-// Only collections with items appear in the shop. Each item can have several retailers.
+// Retained for future shopping collections. The homepage links directly to Amazon.
 export const collections: ShopCollection[] = [
   {
     name: "Miri’s bookshelf",

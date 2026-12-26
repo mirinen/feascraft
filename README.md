@@ -11,7 +11,7 @@ npm run dev
 
 ## Editing the homepage
 
-Edit [site.ts](src/data/site.ts) to change the homepage text, destination buttons, social profiles, contact email, storefront and shop collections. Each item can have several retailer links. Mark paid links with `affiliate: true`. The three additional collections stay hidden until you add items.
+Edit [site.ts](src/data/site.ts) to change the homepage text, destination buttons, social profiles and contact email. The two Cookbooks links share `storefront.cookbooks`. The kitchen button uses `storefront.url`. The old `/shop/` address leads to the homepage cookbook button. Individual posts keep their own cookbook links.
 
 Set `signupUrl` in [newsletter.json](src/data/newsletter.json) and `mediaKitUrl` in [site.ts](src/data/site.ts) when you have HTTPS links for them. Leave either blank to hide it.
 
