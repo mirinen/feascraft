@@ -300,7 +300,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   .about-section { grid-template-columns: 240px minmax(0, 1fr); gap: 45px; }
   .about-portrait-frame { width: 210px; }
   .recipe-header, .recipe-content, .log-layout { grid-template-columns: 1fr; }
-  .log-hero-image { position: static; max-width: 560px; }
+  .log-hero-image { position: relative; top: auto; width: 100%; max-width: 560px; justify-self: center; }
   .recipe-hero-image { max-height: 620px; }
   .recipe-content { gap: 45px; }
 
