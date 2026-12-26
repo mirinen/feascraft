@@ -29,10 +29,11 @@ const sections = [bookshelf, ...otherCollections.filter(collection => collection
         <div class="book-grid">
           {collection.items.map(item => (
             <article class="book-card">
-              <div class:list={["book-cover", item.coverClass]} aria-hidden="true">
-                {item.world && <span>{item.world}</span>}
-                <strong>{item.title}</strong>
-              </div>
+              {item.image && (
+                <div class="book-cover">
+                  <img src={item.image} alt={`Cover of ${item.title}`} decoding="async" />
+                </div>
+              )}
               <div class="book-card-copy">
                 {item.world && <p class="eyebrow">{item.world}</p>}
                 <h2>{item.title}</h2>

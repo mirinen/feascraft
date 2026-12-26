@@ -41,7 +41,7 @@ interface ShopCollection {
     title: string;
     author?: string;
     world?: string;
-    coverClass?: string;
+    image?: string;
     links: { label: string; url: string; affiliate: boolean }[];
   }[];
 }
@@ -56,7 +56,8 @@ export const collections: ShopCollection[] = [
         title: "World of Warcraft: The Official Cookbook",
         author: "Chelsea Monroe-Cassel",
         world: "Azeroth",
-        coverClass: "book-wow",
+        // Cover from Simon & Schuster: https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781608878048/world-of-warcraft-the-official-cookbook-9781608878048_lg.jpg
+        image: "/images/books/9781608878048.jpg",
         links: [{
           label: "View on Amazon",
           url: "https://www.amazon.com/dp/160887804X?linkCode=ssc&tag=hannekaulimo-20&creativeASIN=160887804X&asc_item-id=amzn1.ideas.ET33GH98OWE4&ref_=aip_sf_list_spv_ofs_d_asin&th=1",
@@ -67,7 +68,8 @@ export const collections: ShopCollection[] = [
         title: "Recipes from the World of Tolkien",
         author: "Robert Tuesley Anderson",
         world: "Middle-earth",
-        coverClass: "book-tolkien",
+        // Cover from Simon & Schuster: https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781645174424/recipes-from-the-world-of-tolkien-9781645174424_lg.jpg
+        image: "/images/books/9781645174424.jpg",
         links: [{
           label: "View on Amazon",
           url: "https://www.amazon.com/dp/1645174425?linkCode=ssc&tag=hannekaulimo-20&creativeASIN=1645174425&asc_item-id=amzn1.ideas.ET33GH98OWE4&ref_=aip_sf_list_spv_ofs_d_asin&th=1",
