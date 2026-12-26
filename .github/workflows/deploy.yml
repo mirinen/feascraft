@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
 
 permissions:
   contents: read
@@ -12,18 +14,32 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || vars.TIKTOK_ENABLED == 'true'
+    outputs:
+      publish: ${{ steps.video.outputs.publish }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+      - name: Fetch latest public TikTok
+        id: video
+        if: github.ref == 'refs/heads/main' && vars.TIKTOK_ENABLED == 'true'
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.TIKTOK_SECRET_WRITER }}
+        run: node scripts/tiktok.mjs
       - name: Install, build and upload site
+        if: github.event_name != 'schedule' || steps.video.outputs.publish == 'true'
         uses: withastro/action@v6
 
   deploy:
+    if: github.event_name != 'schedule' || needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:

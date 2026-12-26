@@ -170,7 +170,8 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .button.secondary { background: transparent; }
 
 .video-tile { display: inline-flex; align-items: center; gap: 16px; max-width: 100%; padding: 8px 16px 8px 8px; color: var(--gold-light); border: 1px solid var(--gold); text-decoration: none; }
-.video-tile img { width: 74px; height: 74px; object-fit: cover; }
+.video-tile strong { overflow-wrap: anywhere; }
+.video-tile img { flex: none; width: 74px; height: 74px; object-fit: cover; }
 .video-tile small, .video-tile strong { display: block; }
 .video-tile:hover strong, .video-tile:focus-visible strong { text-decoration: underline; }
 

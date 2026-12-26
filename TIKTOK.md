@@ -1,0 +1,10 @@
+# Connect the About Miri video
+
+The existing Cooking Log tile stays in place until the first successful sync. No credentials go in Markdown, public files or chat.
+
+1. In [TikTok for Developers](https://developers.tiktok.com/), create an app for Feastcraft with Miri. Request Login Kit for Desktop and Display API with the video.list scope. Register exactly `http://127.0.0.1:49173/callback` for the local authorisation helper. Use the sandbox for testing with your account and obtain approval for production.
+2. On your computer, use Node 24 and GitHub CLI signed in with `gh auth login`. From this repository, create a private file **outside the repository** containing TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET, one NAME=value per line. Run `node --env-file=/path/to/private.env scripts/connect-tiktok.mjs`. Open the printed link on the same computer, sign in as @feastcraftwithmiri and approve access. The helper stores the key, secret and refresh token in GitHub Actions secrets. Remove the temporary file afterwards.
+3. TikTok rotates refresh tokens. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to mirinen/feascraft with only repository Secrets read and write plus mandatory metadata access. Store it as TIKTOK_SECRET_WRITER in [Actions secrets](https://github.com/mirinen/feascraft/settings/secrets/actions). This can replace repository secrets. Keep it private and renew before expiry.
+4. After the code is on main, create the [Actions variable](https://github.com/mirinen/feascraft/settings/variables/actions) TIKTOK_ENABLED with value true. Run Deploy to GitHub Pages on main once from Actions. Check the About tile and the workflow log. Scheduled checks run at minute 17 every third hour UTC and skip unchanged deployments.
+
+If a scheduled check fails, the live site stays in place. A regular site deployment falls back to the latest linked dish if TikTok is unavailable. If access expires or is revoked, repeat step 2. To disconnect, disable TIKTOK_ENABLED, run a deployment, revoke app access and remove the secrets and fine-grained token.

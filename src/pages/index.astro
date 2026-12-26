@@ -1,5 +1,6 @@
 ---
 import { getCookingEntries } from "../lib/cookingEntries";
+import tiktok from "../data/tiktok.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import RecipeCard from "../components/RecipeCard.astro";
 import DishPhoto from "../components/DishPhoto.astro";
@@ -8,7 +9,13 @@ import { contactEmail, home, profiles, storefront } from "../data/site";
 
 const entries = await getCookingEntries();
 const latestEntries = entries.slice(0, 3);
-const video = entries.find(({ videoUrl }) => videoUrl && /^https:\/\/(?:[a-z0-9-]+\.)*tiktok\.com\//i.test(videoUrl));
+const latest: { id?: string; title?: string; image?: string } = tiktok;
+const video = latest.id && /^\d+$/.test(latest.id) ? {
+  videoUrl: `${profiles.TikTok}/video/${latest.id}`,
+  title: latest.title || "Watch the video",
+  image: latest.image,
+  photoX: 50, photoY: 50,
+} : entries.find(({ videoUrl }) => videoUrl && /^https:\/\/(?:[a-z0-9-]+\.)*tiktok\.com\//i.test(videoUrl));
 
 function httpsLink(value: string) {
   if (!/^https:\/\//i.test(value.trim())) return;
@@ -88,7 +95,7 @@ const mediaKitUrl = httpsLink(home.mediaKitUrl);
       {video ? (
         <a class="video-tile" href={video.videoUrl} rel="noreferrer">
           {video.image && <DishPhoto src={video.image} alt="" thumbnail photoX={video.photoX} photoY={video.photoY} />}
-          <span><small>Watch on TikTok</small><strong>{video.title}</strong></span>
+          <span><small>{latest.id ? "Latest on TikTok" : "Watch on TikTok"}</small><strong>{video.title}</strong></span>
           <span aria-hidden="true">▶</span>
         </a>
       ) : (
