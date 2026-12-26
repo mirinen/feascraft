@@ -70,6 +70,12 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
       for (const link of document.querySelectorAll('a[href]')) {
         const host = link.hostname.replace(/^www\./, '');
         const path = link.pathname;
+        const isWebLink = link.protocol === 'https:' || link.protocol === 'http:';
+        if (isWebLink && link.origin !== location.origin && host !== 'feastcraftwithmiri.com') {
+          link.target = '_blank';
+          link.relList.add('noopener');
+        }
+
         let name;
         if (host === 'amazon.com') {
           if (path.includes('/list/')) name = 'Amazon cookbooks';
