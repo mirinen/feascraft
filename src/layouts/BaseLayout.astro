@@ -33,6 +33,9 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <slot name="head" />
+    <script is:inline defer src="https://cloud.umami.is/script.js"
+      data-website-id="7c141d59-8588-42e9-b86c-666ac2f4959c"
+      data-domains="feastcraftwithmiri.com,www.feastcraftwithmiri.com"></script>
   </head>
   <body>
     <header class="site-header">
@@ -62,5 +65,31 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
       </div>
       <p>Can be found from Finland, usually with too many cookbooks nearby.</p>
     </footer>
+    <script is:inline>
+      // Label links before the deferred tracker runs. Keep affiliate URLs unchanged.
+      for (const link of document.querySelectorAll('a[href]')) {
+        const host = link.hostname.replace(/^www\./, '');
+        const path = link.pathname;
+        let name;
+        if (host === 'amazon.com') {
+          if (path.includes('/list/')) name = 'Amazon cookbooks';
+          else if (path.startsWith('/shop/')) name = 'Amazon storefront';
+          else name = 'Amazon product';
+        } else if (link.protocol === 'mailto:') {
+          name = 'Contact email';
+        } else if (link.origin === location.origin && path === '/cooking-log/') {
+          name = 'Browse cooking log';
+        } else if (link.origin === location.origin && path === '/recipes/') {
+          name = 'Browse original recipes';
+        } else if (['tiktok.com', 'instagram.com', 'youtube.com', 'pinterest.com'].includes(host)) {
+          name = 'Social ' + host.split('.')[0];
+        }
+        if (name) {
+          link.dataset.umamiEvent = name;
+          link.dataset.umamiEventPlacement = link.closest('header') ? 'header'
+            : link.closest('footer') ? 'footer' : link.closest('.hero') ? 'hero' : 'content';
+        }
+      }
+    </script>
   </body>
 </html>
