@@ -19,22 +19,12 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--parchment);
+  background-color: var(--parchment);
+  background-image: radial-gradient(rgba(20, 45, 35, 0.06) 0.55px, transparent 0.7px);
+  background-size: 7px 7px;
   color: var(--forest);
   font-family: "DM Sans", sans-serif;
   line-height: 1.65;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  background-image:
-    repeating-linear-gradient(7deg, transparent 0 18px, rgba(54, 92, 71, 0.045) 19px 20px),
-    radial-gradient(rgba(20, 45, 35, 0.28) 0.55px, transparent 0.7px);
-  background-size: auto, 7px 7px;
 }
 
 a { color: inherit; }
@@ -54,10 +44,7 @@ h1, h2, h3, .brand strong, .footer-brand {
   width: 100%;
   margin: 0;
   padding: 20px max(20px, calc((100vw - 1180px) / 2));
-  border-bottom: 1px solid rgba(228, 196, 135, 0.24);
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 110px),
-    var(--deep-forest);
+  background: var(--forest);
   color: var(--parchment);
 }
 
@@ -69,14 +56,9 @@ h1, h2, h3, .brand strong, .footer-brand {
 }
 
 .brand-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid rgba(175, 133, 63, 0.75);
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: var(--forest);
-  color: var(--gold-light);
 }
 
 .brand strong { display: block; font-size: 1.75rem; letter-spacing: 0.02em; }
@@ -95,11 +77,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   min-height: 650px;
   overflow: hidden;
   padding: 0 max(20px, calc((100vw - 1180px) / 2));
-  background:
-    radial-gradient(circle at 78% 28%, rgba(175, 133, 63, 0.13), transparent 22%),
-    radial-gradient(circle at 15% 65%, rgba(54, 92, 71, 0.3), transparent 32%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 2px, transparent 2px 118px),
-    linear-gradient(145deg, #203f31, var(--forest) 72%);
+  background: var(--forest);
   color: var(--parchment);
 }
 
@@ -137,19 +115,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   text-transform: uppercase;
 }
 
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: var(--gold-light);
-}
-
-.hero-eyebrow::before {
-  content: "";
-  width: 38px;
-  height: 1px;
-  background: currentColor;
-}
+.hero-eyebrow { color: var(--gold-light); }
 
 .hero h1 {
   margin: 18px 0 34px;
@@ -251,7 +217,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .recipe-card h3 a { text-decoration: none; }
 .recipe-card p { min-height: 76px; color: var(--muted); font-size: 0.92rem; }
 
-.about-section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(55px, 8vw, 105px); align-items: center; padding: 110px max(20px, calc((100vw - 1060px) / 2)); border-top: 1px solid rgba(228, 196, 135, 0.22); background: radial-gradient(circle at 20% 45%, rgba(54, 92, 71, 0.55), transparent 30%), var(--forest); color: var(--parchment); }
+.about-section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(55px, 8vw, 105px); align-items: center; padding: 110px max(20px, calc((100vw - 1060px) / 2)); border-top: 1px solid rgba(228, 196, 135, 0.22); background: var(--forest); color: var(--parchment); }
 .about-portrait-frame { position: relative; width: 260px; justify-self: center; }
 .about-portrait-frame::before { content: ""; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid rgba(175, 133, 63, 0.48); }
 .about-portrait { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; border: 1px solid rgba(228, 196, 135, 0.35); object-fit: cover; }
@@ -304,7 +270,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
 .page-hero {
   padding: 100px max(20px, calc((100vw - 1180px) / 2));
   color: var(--parchment);
-  background: linear-gradient(120deg, var(--forest), var(--herb));
+  background: var(--forest);
 }
 .page-hero .eyebrow { color: var(--gold-light); }
 .page-hero.compact { min-height: 310px; display: flex; flex-direction: column; justify-content: center; }
@@ -390,7 +356,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold-light); }
   nav a { font-size: 0.72rem; }
   nav a:last-child { display: none; }
   .brand strong { font-size: 1.45rem; }
-  .brand-mark { width: 36px; height: 36px; }
+  .brand-mark { width: 48px; height: 48px; }
   .hero { min-height: 0; }
   .hero h1 { font-size: 4.2rem; }
   .hero-copy { min-height: 0; padding: 66px 0 72px; }
