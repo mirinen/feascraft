@@ -77,11 +77,7 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
         }
 
         let name;
-        if (host === 'amazon.com') {
-          if (path.includes('/list/')) name = 'Amazon cookbooks';
-          else if (path.startsWith('/shop/')) name = 'Amazon storefront';
-          else name = 'Amazon product';
-        } else if (link.protocol === 'mailto:') {
+        if (link.protocol === 'mailto:') {
           name = 'Contact email';
         } else if (link.origin === location.origin && path === '/cooking-log/') {
           name = 'Browse cooking log';
@@ -96,6 +92,22 @@ const pageTitle = title === "Feastcraft with Miri" ? title : `${title} | Feastcr
             : link.closest('footer') ? 'footer' : link.closest('.hero') ? 'hero' : 'content';
         }
       }
+
+      // Capture Amazon clicks even on nested icons. Use only one tracking method per link.
+      function trackAmazonClick(event) {
+        if (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0) return;
+        const link = event.target.closest?.('a[href]');
+        if (!link || !/^(?:www\.)?amazon\.com$/i.test(link.hostname)) return;
+        const name = link.pathname.includes('/list/') ? 'Amazon cookbooks'
+          : link.pathname.startsWith('/shop/') ? 'Amazon storefront' : 'Amazon product';
+        const placement = link.closest('header') ? 'header' : link.closest('footer') ? 'footer'
+          : link.closest('.hero') ? 'hero' : 'content';
+        const send = () => window.umami?.track?.(name, { placement });
+        if (window.umami?.track) send();
+        else if (document.readyState !== 'complete') window.addEventListener('load', send, { once: true });
+      }
+      document.addEventListener('click', trackAmazonClick, true);
+      document.addEventListener('auxclick', trackAmazonClick, true);
     </script>
   </body>
 </html>
