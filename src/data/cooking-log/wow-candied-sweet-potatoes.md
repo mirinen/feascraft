@@ -5,7 +5,7 @@ fandom: "World of Warcraft"
 category: "Cookbook dish"
 date: 2026-11-22
 cookbook: "World of Warcraft: The Official Cookbook"
-cookbookUrl: "https://link.amazon/B0fXskDmS"
+cookbookUrl: "https://link.amazon/B02Cr36vJ"
 videoUrl: "https://www.tiktok.com/@feastcraftwithmiri/video/7641106843942604054"
 image: "/images/recipes/IMG_8958.jpeg"
 gallery:
