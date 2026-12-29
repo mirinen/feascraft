@@ -3,7 +3,7 @@ title: "Spicy Beefstick"
 description: "Oven-baked beef skewers with smoky spices and a sticky honey, soy and mustard glaze, inspired by a tavern snack from Azeroth."
 fandom: "World of Warcraft"
 category: "Snack"
-date: 2026-12-29
+date: 2026-12-27
 prepTime: "25 minutes"
 cookTime: "20 minutes"
 servings: "4 servings (8 skewers)"
