@@ -59,7 +59,9 @@ export function recipeSchema(recipe: CollectionEntry<"recipes">, pageUrl: URL) {
     prepTime: prep === undefined ? undefined : `PT${prep}M`,
     cookTime: cook === undefined ? undefined : `PT${cook}M`,
     totalTime: prep === undefined || cook === undefined ? undefined : `PT${prep + cook}M`,
-    recipeIngredient: data.ingredients,
+    recipeIngredient: data.ingredientGroups.length
+      ? data.ingredientGroups.flatMap(group => group.ingredients)
+      : data.ingredients,
     recipeInstructions: steps.length ? steps : undefined,
   };
 }
