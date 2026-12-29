@@ -53,9 +53,20 @@ const instructions = recipe.rendered?.html ?? "";
       )}
       <section class="ingredients-card">
         <h2>Ingredients</h2>
-        <ul>
-          {data.ingredients.map((ingredient) => <li>{ingredient}</li>)}
-        </ul>
+        {data.ingredientGroups.length ? (
+          data.ingredientGroups.map((group) => (
+            <div class="ingredient-group">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.ingredients.map((ingredient) => <li>{ingredient}</li>)}
+              </ul>
+            </div>
+          ))
+        ) : (
+          <ul>
+            {data.ingredients.map((ingredient) => <li>{ingredient}</li>)}
+          </ul>
+        )}
       </section>
       <div class="instructions">
         <div class="prose" set:html={instructions} />
@@ -115,6 +126,8 @@ const instructions = recipe.rendered?.html ?? "";
 <style is:global>
   .recipe-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.5rem; }
   .recipe-tools[hidden], .print-credit { display: none; }
+  .ingredient-group + .ingredient-group { margin-top: 1.5rem; }
+  .ingredient-group h3 { margin: 0 0 0.5rem; font-size: 1.6rem; }
   .recipe-tools button { font-family: inherit; cursor: pointer; }
   .recipe-tools label { padding-block: 0.75rem; cursor: pointer; }
   .recipe-tools input { accent-color: var(--herb); }

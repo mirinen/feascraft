@@ -27,7 +27,11 @@ const recipes = defineCollection({
     published: z.boolean().default(false),
     videoUrl: z.url().optional(),
     introduction: z.string().nullish(),
-    ingredients: z.array(z.string()),
+    ingredients: z.array(z.string()).default([]),
+    ingredientGroups: z.array(z.object({
+      title: z.string().min(1),
+      ingredients: z.array(z.string().min(1)).min(1),
+    })).default([]),
   }),
 });
 
