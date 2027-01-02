@@ -16,7 +16,7 @@ gallery:
 introduction: |-
   Moonberry Fizz is my latest recipe for Beyond the Cookbooks, where I create my own versions of food and drinks from World of Warcraft that aren’t in the official cookbooks.
 
-  I wanted to make a berry mocktail that felt like something you could order in a Night Elf tavern. For the syrup, I used blackcurrants and Finnish bilberries (the wild blueberries that grow in our forests). If you can’t get hold of bilberries, regular cultivated blueberries work just as well.
+  I wanted to make a berry mocktail that felt like something you could order in a Night Elf tavern. For the syrup, I used blackcurrants and bilberries. If you can’t get hold of bilberries, regular cultivated blueberries work just as well.
 
   I mixed the syrup with a little apple juice and sparkling water, then finished the drink with fresh blueberries and rosemary.
 ingredientGroups:
